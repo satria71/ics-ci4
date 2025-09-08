@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 05 Agu 2025 pada 12.38
--- Versi server: 10.4.32-MariaDB
--- Versi PHP: 8.2.12
+-- Generation Time: Sep 08, 2025 at 03:53 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -24,7 +24,7 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `atk_datang`
+-- Table structure for table `atk_datang`
 --
 
 CREATE TABLE `atk_datang` (
@@ -38,7 +38,7 @@ CREATE TABLE `atk_datang` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `atk_keluar`
+-- Table structure for table `atk_keluar`
 --
 
 CREATE TABLE `atk_keluar` (
@@ -53,7 +53,7 @@ CREATE TABLE `atk_keluar` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `departemen`
+-- Table structure for table `departemen`
 --
 
 CREATE TABLE `departemen` (
@@ -64,7 +64,7 @@ CREATE TABLE `departemen` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `karyawan`
+-- Table structure for table `karyawan`
 --
 
 CREATE TABLE `karyawan` (
@@ -76,7 +76,7 @@ CREATE TABLE `karyawan` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `lembur`
+-- Table structure for table `lembur`
 --
 
 CREATE TABLE `lembur` (
@@ -93,7 +93,7 @@ CREATE TABLE `lembur` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `login_user`
+-- Table structure for table `login_user`
 --
 
 CREATE TABLE `login_user` (
@@ -107,7 +107,7 @@ CREATE TABLE `login_user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data untuk tabel `login_user`
+-- Dumping data for table `login_user`
 --
 
 INSERT INTO `login_user` (`id`, `nik`, `nama_karyawan`, `bagian`, `jabatan`, `password`, `tgl_tambah`) VALUES
@@ -117,11 +117,12 @@ INSERT INTO `login_user` (`id`, `nik`, `nama_karyawan`, `bagian`, `jabatan`, `pa
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `master_atk`
+-- Table structure for table `master_atk`
 --
 
 CREATE TABLE `master_atk` (
-  `id_barang_atk` varchar(25) NOT NULL,
+  `id` int(25) NOT NULL,
+  `kode_barang` varchar(25) NOT NULL,
   `nama_barang` varchar(25) DEFAULT NULL,
   `harga` int(25) DEFAULT NULL,
   `satuan` varchar(15) DEFAULT NULL,
@@ -129,17 +130,21 @@ CREATE TABLE `master_atk` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data untuk tabel `master_atk`
+-- Dumping data for table `master_atk`
 --
 
-INSERT INTO `master_atk` (`id_barang_atk`, `nama_barang`, `harga`, `satuan`, `tgl_tambah`) VALUES
-('adsf', 'aku', 111, 'sdf', '2025-08-02'),
-('galsdkjf', 'lkasdf', 1, 'g', '2025-08-15');
+INSERT INTO `master_atk` (`id`, `kode_barang`, `nama_barang`, `harga`, `satuan`, `tgl_tambah`) VALUES
+(1, '40', 'BUKU TULIS', 90, 'PACK', '2025-09-06'),
+(3, '41', 'SPIDOL', 1, 'PCS', '2025-09-07'),
+(4, '42', 'PENGGARIS', 54, 'PCS', '2025-09-07'),
+(6, '23', 'LAPTOP', 3000000, 'PCS', '2025-09-07'),
+(7, '21', 'TOPLES', 90000, 'PCS', '2025-09-07'),
+(8, '24', 'TV', 90000, 'PCS', '2025-09-07');
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `users`
+-- Table structure for table `users`
 --
 
 CREATE TABLE `users` (
@@ -149,7 +154,7 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data untuk tabel `users`
+-- Dumping data for table `users`
 --
 
 INSERT INTO `users` (`id_user`, `nama`, `password_user`) VALUES
@@ -158,84 +163,100 @@ INSERT INTO `users` (`id_user`, `nama`, `password_user`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `voucher`
+-- Table structure for table `voucher`
 --
 
 CREATE TABLE `voucher` (
   `plu` varchar(25) NOT NULL,
-  `nama_barang` varchar(25) NOT NULL
+  `desc` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `voucher`
+--
+
+INSERT INTO `voucher` (`plu`, `desc`) VALUES
+('22', 'fg'),
+('23', 's'),
+('5', 'd'),
+('56', 'aa');
 
 --
 -- Indexes for dumped tables
 --
 
 --
--- Indeks untuk tabel `atk_datang`
+-- Indexes for table `atk_datang`
 --
 ALTER TABLE `atk_datang`
   ADD PRIMARY KEY (`id_atk_datang`);
 
 --
--- Indeks untuk tabel `atk_keluar`
+-- Indexes for table `atk_keluar`
 --
 ALTER TABLE `atk_keluar`
   ADD PRIMARY KEY (`id_trx_keluar`);
 
 --
--- Indeks untuk tabel `departemen`
+-- Indexes for table `departemen`
 --
 ALTER TABLE `departemen`
   ADD PRIMARY KEY (`id_departemen`);
 
 --
--- Indeks untuk tabel `karyawan`
+-- Indexes for table `karyawan`
 --
 ALTER TABLE `karyawan`
   ADD PRIMARY KEY (`nik`);
 
 --
--- Indeks untuk tabel `lembur`
+-- Indexes for table `lembur`
 --
 ALTER TABLE `lembur`
   ADD PRIMARY KEY (`id_spl`);
 
 --
--- Indeks untuk tabel `login_user`
+-- Indexes for table `login_user`
 --
 ALTER TABLE `login_user`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `master_atk`
+-- Indexes for table `master_atk`
 --
 ALTER TABLE `master_atk`
-  ADD PRIMARY KEY (`id_barang_atk`);
+  ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `users`
+-- Indexes for table `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id_user`);
 
 --
--- Indeks untuk tabel `voucher`
+-- Indexes for table `voucher`
 --
 ALTER TABLE `voucher`
   ADD PRIMARY KEY (`plu`);
 
 --
--- AUTO_INCREMENT untuk tabel yang dibuang
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT untuk tabel `login_user`
+-- AUTO_INCREMENT for table `login_user`
 --
 ALTER TABLE `login_user`
   MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT untuk tabel `users`
+-- AUTO_INCREMENT for table `master_atk`
+--
+ALTER TABLE `master_atk`
+  MODIFY `id` int(25) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
   MODIFY `id_user` int(25) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
