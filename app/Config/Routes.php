@@ -47,6 +47,7 @@ $routes->put('voucher/(:any)', 'voucher::update/$1');
 $routes->match(['get', 'post'], 'masteratk/dt_masteratk', 'Masteratk::dt_masteratk');
 $routes->post('masteratk/proseseditdata', 'MasterAtk::proseseditdata');
 $routes->get('masteratk/editdata/(:num)', 'MasterAtk::editdata/$1');
-// $routes->post('masteratk/save', 'Masteratk::save');
-$routes->match(['get','post'], 'masteratk/save', 'Masteratk::save');
+$routes->post('masteratk/save', 'Masteratk::save');
+$routes->get('masteratk/save', 'Masteratk::save');
+// $routes->match(['get','post'], 'masteratk/save', 'Masteratk::save');
 

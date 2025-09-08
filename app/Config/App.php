@@ -17,7 +17,7 @@ class App extends BaseConfig
      * E.g., http://example.com/
      */
     //untul local development
-    public string $baseURL = 'http://localhost:8080/';
+    // public string $baseURL = 'http://localhost:8080/';
     // public string $baseURL = '';
 
     // $baseURL = ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == "on") ? "https" : "http");
@@ -41,7 +41,7 @@ class App extends BaseConfig
 
     
     //untuk server
-    // public string $baseURL = BASE;
+    public string $baseURL = BASE;
 
     // public function __construct()
     // {
